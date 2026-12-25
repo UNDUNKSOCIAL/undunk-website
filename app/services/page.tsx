@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { serviceCategories, type ServiceCategory } from "@/data/services";
+import type { ServiceTrack } from "@/data/services";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServicesExplorer } from "@/components/catalog/ServicesExplorer";
 import { ProcessSection } from "@/components/home/ProcessSection";
@@ -8,23 +8,20 @@ import { FinalCtaBanner } from "@/components/home/FinalCtaBanner";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore UNDUNK Technologies Private Limited services: custom digital product development, all-types advertising, social media marketing, influencer campaigns, SEO, branding, and AI automation.",
+    "Explore UNDUNK Technologies Private Limited services across two integrated tracks: Digital Product Development and Marketing & Advertising.",
 };
 
-function resolveCategory(raw?: string): ServiceCategory {
-  if (!raw) return "All";
-  return serviceCategories.includes(raw as ServiceCategory)
-    ? (raw as ServiceCategory)
-    : "All";
+function resolveTrack(raw?: string): ServiceTrack {
+  return raw === "marketing" ? "marketing" : "product";
 }
 
 export default async function ServicesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ track?: string; focus?: string }>;
 }) {
-  const { category } = await searchParams;
-  const initialCategory = resolveCategory(category);
+  const { track, focus } = await searchParams;
+  const initialTrack = resolveTrack(track);
 
   return (
     <>
@@ -33,8 +30,8 @@ export default async function ServicesPage({
           <SectionHeading
             as="h1"
             eyebrow="Services • UNDUNK Technologies Private Limited"
-            title="Digital Product Development & All-Types Marketing"
-            description="End-to-end engineering, advertising, creative branding, and growth marketing services delivered for founders, businesses, and companies worldwide."
+            title="Digital Product Development & Marketing & Advertising"
+            description="End-to-end engineering for web, mobile, SaaS, and AI products alongside ROI-tracked advertising, SEO, social media, and print/OOH brand campaigns."
           />
         </div>
       </section>
@@ -42,9 +39,9 @@ export default async function ServicesPage({
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <ServicesExplorer
-            key={initialCategory}
-            initialCategory={initialCategory}
-            showFullDetails
+            key={`${initialTrack}-${focus ?? ""}`}
+            initialTrack={initialTrack}
+            focus={focus}
           />
         </div>
       </section>

@@ -40,23 +40,23 @@ export function Footer() {
             </h3>
             <ul className="space-y-2 text-sm text-text-secondary">
               <li>
-                <Link href="/contact?service=custom-product-development" className="transition-colors hover:text-accent">
+                <Link href="/services?track=product" className="transition-colors hover:text-accent">
                   Digital Product Development
                 </Link>
               </li>
               <li>
-                <Link href="/contact?service=all-types-advertising" className="transition-colors hover:text-accent">
-                  All-Types Advertising
+                <Link href="/services?track=marketing" className="transition-colors hover:text-accent">
+                  Marketing &amp; Advertising
                 </Link>
               </li>
               <li>
-                <Link href="/contact?service=social-influencer-marketing" className="transition-colors hover:text-accent">
-                  Social, Influencer &amp; SEO
+                <Link href="/connect?need=saas" className="transition-colors hover:text-accent">
+                  SaaS &amp; AI Platforms
                 </Link>
               </li>
               <li>
-                <Link href="/contact?service=brand-identity-ui-ux" className="transition-colors hover:text-accent">
-                  Brand, Creative &amp; AI
+                <Link href="/connect?need=full-growth" className="transition-colors hover:text-accent">
+                  Full Product + Growth
                 </Link>
               </li>
             </ul>
@@ -66,14 +66,19 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-text-primary">
               Connect
             </h3>
-            <div className="space-y-2.5 text-sm text-text-secondary">
-              <a
-                href={`mailto:${siteConfig.contact.email}`}
-                className="flex items-center gap-2 transition-colors hover:text-accent"
-              >
-                <Mail className="h-4 w-4 text-accent" />
-                {siteConfig.contact.email}
-              </a>
+            <div className="space-y-3 text-sm text-text-secondary">
+              <div className="space-y-1">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+                  UNDUNK SUPPORT
+                </p>
+                <a
+                  href={`mailto:${siteConfig.contact.supportEmail}`}
+                  className="flex items-center gap-2 font-medium text-text-primary transition-colors hover:text-accent"
+                >
+                  <Mail className="h-4 w-4 text-accent" />
+                  {siteConfig.contact.supportEmail}
+                </a>
+              </div>
               <a
                 href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
                 target="_blank"

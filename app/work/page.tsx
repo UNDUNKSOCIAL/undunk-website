@@ -6,7 +6,7 @@ import { FinalCtaBanner } from "@/components/home/FinalCtaBanner";
 export const metadata: Metadata = {
   title: "Portfolio & Case Studies",
   description:
-    "Selected client digital product builds, brand campaigns, and advertising growth case studies delivered by UNDUNK Technologies Private Limited.",
+    "Selected Product Builds and Marketing & Growth case studies delivered by UNDUNK Technologies Private Limited.",
 };
 
 export default function WorkPage() {
@@ -16,9 +16,9 @@ export default function WorkPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             as="h1"
-            eyebrow="Client Work & Results"
-            title="Case Studies Across Product, Marketing & Advertising"
-            description="Every client engagement is measured by shipped software quality, brand impact, conversion velocity, and measurable ROI."
+            eyebrow="Selected Work & Results"
+            title="Product Builds & Marketing Case Studies"
+            description="Every engagement breaks down the challenge, what we built or executed, the tools and channels used, and measurable outcomes."
           />
         </div>
       </section>

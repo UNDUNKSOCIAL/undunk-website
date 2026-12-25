@@ -11,11 +11,11 @@ export function TestimonialsAndFaq() {
   return (
     <section className="border-t border-border py-20">
       <div className="mx-auto max-w-6xl space-y-20 px-4 sm:px-6 lg:px-8">
-        <div>
+        <div id="reviews" className="scroll-mt-24">
           <SectionHeading
             eyebrow="Client Feedback"
             title="Trusted by Founders, Brands & Companies"
-            description="Results when digital product engineering and 360° marketing work together under one roof."
+            description="Measurable outcomes when engineering and performance marketing share one roadmap."
           />
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -25,7 +25,7 @@ export function TestimonialsAndFaq() {
                 className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 shadow-xs"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <Quote className="h-5 w-5 text-accent-2" />
                     <span className="rounded-full border border-[#14499b]/20 bg-[#14499b]/8 px-2.5 py-0.5 text-xs font-semibold text-accent">
                       {t.metric}
@@ -49,28 +49,32 @@ export function TestimonialsAndFaq() {
           </div>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div id="faq" className="scroll-mt-24 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading
               eyebrow="FAQ"
-              title="Common Questions"
-              description="Clear answers on custom product builds, all-types advertising, IP ownership, and campaign timelines."
+              title="Clear, Transparent Answers"
+              description="Everything you need to know about IP ownership, delivery timelines, standalone vs. combined hiring, and engagement models."
             />
           </div>
 
           <div className="space-y-3 lg:col-span-7">
             {faqData.map((faq, idx) => {
               const isOpen = openIndex === idx;
+              const panelId = `faq-panel-${idx}`;
+              const buttonId = `faq-button-${idx}`;
               return (
                 <div
                   key={faq.question}
-                  className="overflow-hidden rounded-xl border border-border bg-surface"
+                  className="overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong"
                 >
                   <button
+                    id={buttonId}
                     type="button"
                     aria-expanded={isOpen}
+                    aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                   >
                     <span className="font-display text-sm font-semibold text-text-primary sm:text-base">
                       {faq.question}
@@ -82,7 +86,12 @@ export function TestimonialsAndFaq() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="border-t border-border px-5 py-4 text-sm leading-relaxed text-text-secondary">
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      className="border-t border-border bg-bg/50 px-5 py-4 text-sm leading-relaxed text-text-secondary"
+                    >
                       {faq.answer}
                     </div>
                   )}

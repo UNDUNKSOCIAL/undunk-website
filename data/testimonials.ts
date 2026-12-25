@@ -14,7 +14,7 @@ export interface FaqItem {
 export const testimonialsData: TestimonialItem[] = [
   {
     quote:
-      "UNDUNK didn't just write code—they helped shape our SaaS roadmap, delivered our multi-tenant MVP in 5 weeks, and ran the launch ads that brought in our first 40 B2B customers.",
+      "UNDUNK shaped our SaaS roadmap, delivered the multi-tenant MVP in 5 weeks, and ran the launch ads that brought in our first 40 paying B2B teams.",
     author: "Daniel Mercer",
     role: "Founder & CEO",
     company: "FinLedger Technologies",
@@ -22,7 +22,7 @@ export const testimonialsData: TestimonialItem[] = [
   },
   {
     quote:
-      "Most agencies stop once a website goes live. Having one partner own both our digital product funnel and multi-channel advertising tripled our ROAS while cutting CAC nearly in half.",
+      "Having one partner own both our web-to-app funnel and multi-channel Meta/YouTube ads tripled ROAS while cutting acquisition cost nearly in half.",
     author: "Elena Vance",
     role: "Head of Growth",
     company: "Kinetix Labs",
@@ -30,7 +30,7 @@ export const testimonialsData: TestimonialItem[] = [
   },
   {
     quote:
-      "From brand redesign and custom B2B portal engineering to SEO and paid campaigns, UNDUNK Technologies Private Limited operates like an extension of our leadership team.",
+      "From brand design and B2B ordering portal engineering to SEO and paid campaigns, UNDUNK Technologies operates like a senior extension of our team.",
     author: "Arjun Nair",
     role: "Co-Founder",
     company: "Veloce Supply Co.",
@@ -40,33 +40,33 @@ export const testimonialsData: TestimonialItem[] = [
 
 export const faqData: FaqItem[] = [
   {
-    question: "What does UNDUNK Technologies Private Limited do?",
+    question: "Who owns the source code, designs, and ad accounts?",
     answer:
-      "UNDUNK Technologies Private Limited is a full-service digital product development, marketing, and advertising company operating under the undunk brand. We design and build custom websites, mobile apps, and SaaS platforms for clients—and manage all types of digital, social, video, search, SEO, and brand advertising campaigns to grow their businesses and products.",
+      "You retain 100% IP ownership from day one. All custom source code, Git repositories, domains, cloud hosting, brand creative files, and Google/Meta/LinkedIn ad accounts belong entirely to your company with full documentation and handover.",
   },
   {
-    question: "Who owns the source code, brand assets, and ad accounts?",
+    question: "What are your typical delivery and campaign launch timelines?",
     answer:
-      "You own 100% of your custom source code, domains, brand creatives, cloud infrastructure, and advertising accounts. We deliver cleanly in version-controlled repositories with full documentation and transparent reporting.",
+      "Paid search, social, and video ad campaigns launch in 5–7 days. Conversion landing pages and brand/UI kits ship in 1–3 weeks. Custom web applications and SaaS MVPs typically go live in 3–6 weeks, while iOS/Android mobile apps take 4–8 weeks with weekly milestone demos.",
   },
   {
-    question: "What types of marketing and advertising do you provide?",
+    question: "Can we hire UNDUNK for development only or marketing/ads only?",
     answer:
-      "We run every major advertising and marketing channel—Google Search, Display, Shopping & YouTube video ads, Meta & Instagram, LinkedIn B2B lead generation, mobile app-install campaigns, influencer marketing, social media management, print/outdoor creative campaigns, technical SEO, and email/WhatsApp lifecycle retention.",
+      "Yes—both standalone and combined engagements are supported. You can hire us solely for custom digital product engineering, solely for performance marketing & advertising, or as a unified Product + Growth team under one roadmap.",
   },
   {
-    question: "Can we hire you only for product development or only for marketing & ads?",
+    question: "What engagement and pricing models do you offer?",
     answer:
-      "Yes. You can engage us solely for custom web/mobile/SaaS development, solely for multi-channel advertising & marketing retainers, or as an integrated partner handling both build and market growth under one roof.",
+      "We offer three transparent options: (1) Fixed-Scope Sprints for clearly defined websites, MVPs, or brand kits with milestone billing, (2) Monthly Retainers for ongoing SEO, paid media, social media, and cloud support, and (3) Dedicated Product + Growth Pods for fast-moving startups and enterprises.",
   },
   {
-    question: "How fast can you launch a campaign or build a digital product?",
+    question: "Which advertising and marketing channels do you manage?",
     answer:
-      "Advertising campaigns, creative kits, and conversion landing pages launch in 5–7 days. Custom web platforms, mobile apps, and SaaS MVPs typically launch in 3–6 weeks via weekly milestone demos.",
+      "We run full-funnel campaigns across Google Search, Display, Shopping & YouTube video ads, Meta (Facebook/Instagram), LinkedIn B2B lead generation, mobile app-install UA, influencer collaborations, social media management, technical SEO & CRO, and print/OOH brand promotions with QR/UTM tracking.",
   },
   {
-    question: "How do we get started or request a proposal?",
+    question: "How quickly do you respond and how do we get started?",
     answer:
-      "Click 'CONNECT' in the header to open our inquiry form, select your focus area (Product Development, Advertising, Marketing & SEO, Brand & Creative, or AI/Retainers), and share a quick brief. We reply within 24 hours with a tailored plan and quote.",
+      "We reply within 24 hours. Complete the 3-step inquiry form on our Connect page, email us at contact@undunk.com (or support@undunk.com for UNDUNK SUPPORT), or tap 'Chat on WhatsApp' to discuss goals, budget, and timeline directly with our senior team.",
   },
 ];

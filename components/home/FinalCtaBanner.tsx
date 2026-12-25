@@ -26,7 +26,7 @@ export function FinalCtaBanner() {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/contact"
+                href="/connect"
                 className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#122b66] shadow-sm transition-colors hover:bg-sky-50"
               >
                 Start a Project

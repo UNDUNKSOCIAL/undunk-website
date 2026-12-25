@@ -6,13 +6,15 @@ export interface NavLink {
 export const siteConfig = {
   name: "UNDUNK",
   legalName: "UNDUNK Technologies Private Limited",
-  tagline: "Digital Product Development & All-Types Marketing for Ambitious Brands.",
+  domain: "undunk.com",
+  tagline: "Custom Digital Products & Performance Marketing for Growing Brands.",
   description:
-    "UNDUNK Technologies Private Limited partners with founders, businesses, and enterprises to build custom digital products and run all types of marketing, brand promotion, and advertising campaigns.",
+    "UNDUNK Technologies Private Limited builds custom digital products (websites, mobile apps, SaaS, AI tools) and runs full-funnel marketing and advertising campaigns for startups, businesses, and enterprises.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://undunk.com",
-  availability: "Accepting New Client & Campaign Partnerships",
+  availability: "Accepting New Client Projects",
   contact: {
-    email: "hello@undunk.io",
+    email: "contact@undunk.com",
+    supportEmail: "support@undunk.com",
     whatsappNumber: "15550192834",
     whatsappDisplay: "+1 (555) 019-2834",
     location: "Remote-First • Global Delivery",
@@ -29,13 +31,20 @@ export const siteConfig = {
     { label: "Services", href: "/services" },
     { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
   ] satisfies NavLink[],
+  clientLogos: [
+    { name: "FinLedger", sector: "B2B FinTech" },
+    { name: "Kinetix Labs", sector: "HealthTech" },
+    { name: "SynthDesk", sector: "AI SaaS" },
+    { name: "Veloce Supply", sector: "B2B Commerce" },
+    { name: "AuraHealth", sector: "Healthcare" },
+    { name: "Nordic Gear", sector: "D2C Retail" },
+  ],
   heroMetrics: [
-    { label: "Client Projects Shipped", value: "60+", detail: "Web, mobile & SaaS builds" },
-    { label: "Marketing & Ad Channels", value: "360°", detail: "Digital, video, social & brand" },
-    { label: "Avg. Campaign ROAS", value: "3.8x", detail: "Performance-tracked growth" },
-    { label: "Client IP Ownership", value: "100%", detail: "Full code & asset handover" },
+    { label: "Projects Shipped", value: "60+", detail: "Web, mobile, SaaS & AI" },
+    { label: "Avg. ROAS", value: "3.8x", detail: "Paid & organic funnels" },
+    { label: "Client IP Ownership", value: "100%", detail: "Full code & asset rights" },
+    { label: "Response Time", value: "<24h", detail: "Direct senior team" },
   ],
   industriesServed: [
     {
@@ -60,20 +69,8 @@ export const siteConfig = {
     },
     {
       title: "Consumer & Service Brands",
-      description: "Full-funnel social media management, video storytelling, and influencer campaigns.",
+      description: "Social media growth, video storytelling, YouTube ads, and influencer campaigns.",
     },
-  ],
-  capabilitiesStrip: [
-    "Custom Web & Mobile Apps",
-    "SaaS & Enterprise Platforms",
-    "Digital & Performance Ads",
-    "Brand & Offline Advertising",
-    "Social Media Marketing",
-    "Influencer & Video Campaigns",
-    "Technical SEO & CRO",
-    "UI/UX & Brand Identity",
-    "AI Workflows & Automation",
-    "Email & Lifecycle Marketing",
   ],
   processSteps: [
     {
@@ -81,38 +78,38 @@ export const siteConfig = {
       title: "Discover & Strategize",
       duration: "Week 1",
       summary:
-        "We study your business, audience, and competitors—whether defining a custom digital product roadmap or a full-funnel marketing and advertising plan.",
-      deliverables: ["Market & Channel Audit", "Product Spec & Architecture", "Campaign & ROI Roadmap"],
+        "Audit your business goals, target audience, and competitors to lock scope, KPIs, and channel strategy.",
+      deliverables: ["Goals & Scope Brief", "Channel / Tech Audit", "Milestone Roadmap"],
     },
     {
       step: "02",
-      title: "Design, Creative & Architect",
+      title: "Design & Architect",
       duration: "Week 1–2",
       summary:
-        "High-converting brand visuals, ad creatives, and Figma UI/UX systems paired with clean cloud, API, and database architecture.",
-      deliverables: ["Ad Creatives & Brand Kit", "Interactive UI/UX Prototype", "Technical Blueprint"],
+        "Craft brand systems, ad creatives, and interactive UI/UX prototypes alongside scalable cloud architecture.",
+      deliverables: ["UI/UX & Ad Creatives", "System Architecture", "Tracking Blueprint"],
     },
     {
       step: "03",
-      title: "Build & Launch Campaigns",
-      duration: "Week 2–5",
+      title: "Build & Launch",
+      duration: "Week 2–6",
       summary:
-        "We engineer production web/mobile/SaaS products and launch multi-channel digital, social, video, search, and brand advertising campaigns.",
-      deliverables: ["Production Web / App Build", "Live Multi-Channel Ads", "Tracking & QA Setup"],
+        "Ship production web/mobile/SaaS builds with QA or roll out live campaigns across Search, Social, Video & OOH.",
+      deliverables: ["Production Build / Ads", "Analytics & Attribution", "QA & Handover"],
     },
     {
       step: "04",
-      title: "Optimize & Scale Results",
+      title: "Optimize & Scale",
       duration: "Ongoing",
       summary:
-        "Continuous ROAS tuning, SEO compounding, CRO testing, and ongoing feature shipping—acting as your dedicated long-term growth and tech partner.",
-      deliverables: ["ROAS & Funnel Optimization", "SEO & Content Scaling", "Engineering Retainers"],
+        "Compound results with continuous ROAS tuning, SEO sprints, CRO tests, and dedicated engineering support.",
+      deliverables: ["ROAS & Funnel Gains", "SEO Content Scaling", "Feature Retainers"],
     },
   ],
   techStack: [
     { category: "Product Engineering", items: ["Next.js 16", "React 19", "React Native", "TypeScript", "Node.js"] },
-    { category: "Cloud & Databases", items: ["PostgreSQL", "Prisma / Drizzle", "Stripe / Razorpay", "AWS / Docker", "Vercel Edge"] },
-    { category: "Advertising & Media", items: ["Google Search & Display", "Meta & Instagram Ads", "YouTube Video Ads", "LinkedIn B2B Ads", "App Install UA"] },
-    { category: "Marketing, SEO & AI", items: ["Technical SEO", "GA4 & PostHog", "CRO & Landing Pages", "OpenAI / Gemini", "CRM & Email Flows"] },
+    { category: "Cloud & AI Tools", items: ["PostgreSQL", "Stripe / Razorpay", "OpenAI / Gemini", "AWS / Docker", "Vercel Edge"] },
+    { category: "Advertising & Media", items: ["Google Search & Display", "Meta & Instagram Ads", "YouTube Video Ads", "LinkedIn B2B Ads", "Print & OOH Media"] },
+    { category: "Marketing, SEO & CRO", items: ["Technical SEO", "GA4 & PostHog", "CRO Split Testing", "Influencer Campaigns", "CRM & Email Flows"] },
   ],
 };

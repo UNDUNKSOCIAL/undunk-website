@@ -1,9 +1,4 @@
-export type WorkCategory =
-  | "All"
-  | "Product Build"
-  | "SaaS Platform"
-  | "Marketing & Growth"
-  | "UI/UX & AI";
+export type WorkCategory = "All" | "Product Builds" | "Marketing & Growth";
 
 export interface CaseStudyItem {
   slug: string;
@@ -25,10 +20,8 @@ export interface CaseStudyItem {
 
 export const workCategories: WorkCategory[] = [
   "All",
-  "Product Build",
-  "SaaS Platform",
+  "Product Builds",
   "Marketing & Growth",
-  "UI/UX & AI",
 ];
 
 export const portfolioData: CaseStudyItem[] = [
@@ -36,155 +29,155 @@ export const portfolioData: CaseStudyItem[] = [
     slug: "finledger-saas-treasury",
     code: "WRK-01",
     title: "FinLedger — B2B SaaS Treasury & Cashflow Platform",
-    client: "FinLedger Technologies (Client Build)",
-    category: "SaaS Platform",
+    client: "FinLedger Technologies",
+    category: "Product Builds",
     year: "2026",
     summary:
-      "Architected, designed, and launched a multi-tenant financial SaaS product from scratch—taking the founder from concept to paying B2B teams in 5 weeks.",
+      "Multi-tenant financial SaaS built from concept to paying B2B teams in 5 weeks.",
     challenge:
-      "The client had domain expertise in SMB treasury ops but needed a secure multi-tenant web product, Stripe billing tiers, and an outbound launch funnel fast.",
+      "Needed a secure multi-tenant web product, Stripe billing tiers, and a demo funnel fast.",
     solution:
-      "UNDUNK built the full Next.js + PostgreSQL SaaS core with role-based permissions, bank-feed reconciliation dashboards, and an automated demo-booking funnel.",
+      "Built the Next.js + PostgreSQL SaaS core with RBAC workspaces, reconciliation dashboards, and outbound launch pages.",
     growthImpact:
-      "Combined product launch with targeted LinkedIn and Search campaigns, converting early beta signups into recurring annual contracts.",
+      "Converted early beta signups into recurring annual contracts via targeted LinkedIn & Search ads.",
     results: [
       { label: "Time to Launch", value: "5 Weeks" },
       { label: "MRR Growth", value: "$42k MRR" },
       { label: "Trial Conversion", value: "24.8%" },
       { label: "Platform Uptime", value: "99.98%" },
     ],
-    servicesUsed: ["SaaS Engineering", "UI/UX Product Design", "GTM Launch Marketing"],
-    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Stripe", "Tailwind CSS"],
+    servicesUsed: ["Multi-Tenant SaaS", "Brand & UI/UX Design", "Paid Search & Social Ads"],
+    techStack: ["Next.js", "PostgreSQL", "Stripe", "LinkedIn Ads"],
     accent: "indigo",
     featured: true,
   },
   {
     slug: "kinetix-growth-product",
     code: "WRK-02",
-    title: "Kinetix — Consumer App Launch & Performance Growth Engine",
-    client: "Kinetix Labs (Product + Marketing)",
+    title: "Kinetix — App Launch & Performance Growth Engine",
+    client: "Kinetix Labs",
     category: "Marketing & Growth",
     year: "2026",
     summary:
-      "Rebuilt the web onboarding funnel and scaled paid acquisition + lifecycle marketing to turn a flatlining fitness product into a category leader.",
+      "Rebuilt the web-to-app funnel and scaled paid social & video ads to turn flat acquisition into profit.",
     challenge:
-      "High ad spend with steep signup drop-off and fragmented attribution made scaling user acquisition unprofitable.",
+      "High ad spend with steep signup drop-off and broken attribution made scaling unprofitable.",
     solution:
-      "Redesigned the web-to-app quiz funnel, launched rapid creative testing sprints across Meta and TikTok, and implemented cohort retention email automation.",
+      "Launched a high-converting quiz funnel, weekly Meta/YouTube creative sprints, and lifecycle email retention.",
     growthImpact:
-      "Cut cost per paying subscriber by 46% while tripling monthly recurring acquisition volume.",
+      "Cut cost per paying subscriber by 46% while tripling monthly acquisition volume.",
     results: [
       { label: "Blended ROAS", value: "3.8x" },
       { label: "CAC Reduction", value: "-46%" },
       { label: "App Downloads", value: "120k+" },
       { label: "Funnel CVR", value: "+165%" },
     ],
-    servicesUsed: ["Performance Marketing", "CRO Landing Pages", "Analytics Setup"],
-    techStack: ["Next.js", "Meta Ads", "Google Ads", "PostHog", "Customer.io"],
+    servicesUsed: ["Paid Search & Social Ads", "YouTube & Video Ads", "CRO"],
+    techStack: ["Meta Ads", "YouTube Ads", "Google Ads", "PostHog"],
     accent: "emerald",
     featured: true,
   },
   {
     slug: "synthdesk-ai-support",
     code: "WRK-03",
-    title: "SynthDesk — AI Support Copilot & Growth Launch",
-    client: "SynthDesk Inc. (Client Build)",
-    category: "UI/UX & AI",
+    title: "SynthDesk — AI Support Copilot & Organic SEO",
+    client: "SynthDesk Inc.",
+    category: "Product Builds",
     year: "2026",
     summary:
-      "Built and launched an AI-powered support triage platform for a B2B client using RAG knowledge indexing, Slack/Zendesk integration, and organic SEO.",
+      "Citation-backed AI triage copilot with Slack/Zendesk sync and programmatic SEO.",
     challenge:
-      "The client's growing SaaS customer base faced slow tier-1 onboarding responses that strained support and engineering bandwidth.",
+      "Growing SaaS support volume overwhelmed tier-1 agents and slowed engineering teams.",
     solution:
-      "Engineered a clean citation-backed AI widget and operator inbox with confidence scoring, human handoff, and instant docs ingestion.",
+      "Engineered a RAG-indexed AI widget, operator inbox with human handoff, and instant docs ingestion.",
     growthImpact:
-      "Paired launch with product-led SEO comparison pages and targeted paid search campaigns, reaching 180+ paying teams.",
+      "Reached 180+ paying teams organically through high-intent comparison pages and paid search.",
     results: [
       { label: "Ticket Deflection", value: "68%" },
       { label: "MVP Ship Time", value: "14 Days" },
       { label: "Median Response", value: "0.9s" },
       { label: "Organic Signups", value: "74%" },
     ],
-    servicesUsed: ["Client Product Build", "AI & RAG Engineering", "Technical SEO"],
-    techStack: ["Next.js", "Gemini API", "Vector Search", "Tailwind CSS", "Vercel"],
+    servicesUsed: ["AI Copilots & Automation", "Custom Websites & Web Apps", "Technical SEO"],
+    techStack: ["Next.js", "Gemini API", "Vector Search", "Technical SEO"],
     accent: "cyan",
     featured: true,
   },
   {
     slug: "veloce-b2b-portal",
     code: "WRK-04",
-    title: "Veloce — Headless B2B Ordering & SEO Platform",
+    title: "Veloce — B2B Ordering Portal & SEO Catalog",
     client: "Veloce Supply Co.",
-    category: "Product Build",
+    category: "Product Builds",
     year: "2025",
     summary:
-      "Replaced a legacy spreadsheet ordering workflow with a custom B2B customer portal and programmatic SEO catalog.",
+      "Replaced manual spreadsheet ordering with an instant-quote B2B portal and 400+ SEO pages.",
     challenge:
-      "Wholesale buyers waited days for custom quotes, and the old site ranked poorly on commercial search terms.",
+      "Wholesale buyers waited days for quotes while legacy pages missed commercial search rankings.",
     solution:
-      "Built an instant tier-pricing B2B web product paired with 400+ statically generated spec pages for organic discovery.",
+      "Shipped a custom tier-pricing web app paired with statically generated product spec pages.",
     growthImpact:
-      "Turned organic search into the #1 revenue channel while eliminating manual quote backlogs.",
+      "Made organic search the #1 revenue channel while cutting reorder turnaround 4x.",
     results: [
       { label: "Organic Pipeline", value: "+215%" },
       { label: "Page Load (LCP)", value: "0.6s" },
       { label: "Reorder Speed", value: "4x Faster" },
       { label: "Lighthouse", value: "99/100" },
     ],
-    servicesUsed: ["Custom Product Building", "Headless Commerce", "Technical SEO"],
-    techStack: ["Next.js", "TypeScript", "Stripe B2B", "Tailwind CSS"],
+    servicesUsed: ["Custom Websites & Web Apps", "Technical SEO & CRO"],
+    techStack: ["Next.js", "TypeScript", "Stripe B2B", "GA4"],
     accent: "violet",
     featured: false,
   },
   {
     slug: "aurahealth-booking-saas",
     code: "WRK-05",
-    title: "AuraHealth — Clinic Booking & Patient Portal SaaS",
+    title: "AuraHealth — Clinic Booking & Local Growth",
     client: "AuraHealth Group",
-    category: "Product Build",
+    category: "Marketing & Growth",
     year: "2025",
     summary:
-      "Unified multi-location clinic scheduling, automated reminders, and digital intake forms into one sleek web product.",
+      "Mobile-first patient booking flow paired with local SEO, regional ads, and reminder automation.",
     challenge:
-      "High patient no-show rates and clunky third-party booking widgets hurt clinic capacity and user trust.",
+      "High patient no-shows and slow booking widgets reduced capacity across 14 clinics.",
     solution:
-      "Designed a calm, mobile-first booking flow with automated SMS/WhatsApp reminders and local search optimization.",
+      "Redesigned the booking flow with automated reminders, Google Local campaigns, and clinic signage.",
     growthImpact:
-      "Increased completed online bookings and improved patient retention across 14 partner clinics.",
+      "Increased completed online bookings by 140% while cutting missed appointments in half.",
     results: [
       { label: "Online Bookings", value: "+140%" },
       { label: "No-Show Drop", value: "-52%" },
       { label: "UX Rating", value: "4.9 / 5" },
       { label: "Clinics Live", value: "14" },
     ],
-    servicesUsed: ["Product Design", "Full-Stack Engineering", "Local SEO & Growth"],
-    techStack: ["React", "Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    servicesUsed: ["Local & Social Ads", "Print & OOH Campaigns", "CRO"],
+    techStack: ["React", "Google Local Ads", "WhatsApp API", "Print/OOH"],
     accent: "cyan",
     featured: false,
   },
   {
     slug: "nordic-brand-replatform",
     code: "WRK-06",
-    title: "Nordic Gear — Flagship Brand Replatform & Paid Growth",
+    title: "Nordic Gear — Storefront Replatform & Paid Social",
     client: "Nordic Outdoor Goods",
     category: "Marketing & Growth",
     year: "2025",
     summary:
-      "Modernized brand storytelling, built an ultra-fast Next.js showcase storefront, and scaled profitable seasonal campaigns.",
+      "Modernized brand storytelling, rebuilt the mobile storefront, and scaled seasonal paid campaigns.",
     challenge:
-      "Outdated storefront templates produced sluggish mobile speeds and weak conversion rates on paid social traffic.",
+      "Sluggish templates hurt mobile conversion rates and capped profitable ad scaling.",
     solution:
-      "Crafted a high-contrast editorial storefront with interactive product spec comparisons and high-velocity ad creative.",
+      "Launched a fast editorial storefront paired with influencer reels and Meta/Google shopping ads.",
     growthImpact:
-      "Doubled storefront conversion rate within 30 days of launch.",
+      "Nearly doubled conversion rate and delivered 4.1x blended ROAS within 30 days.",
     results: [
       { label: "Conversion Rate", value: "+190%" },
+      { label: "Paid ROAS", value: "4.1x" },
       { label: "Mobile Speed", value: "99/100" },
       { label: "Repeat Orders", value: "+48%" },
-      { label: "Paid ROAS", value: "4.1x" },
     ],
-    servicesUsed: ["Brand & UI Design", "Web Engineering", "Paid Social Growth"],
-    techStack: ["Next.js", "Tailwind CSS", "Framer Motion", "Shopify Storefront API"],
+    servicesUsed: ["Brand & UI/UX Design", "Paid Search & Social Ads", "Influencer Marketing"],
+    techStack: ["Next.js", "Meta Ads", "Instagram Reels", "Shopify API"],
     accent: "indigo",
     featured: false,
   },

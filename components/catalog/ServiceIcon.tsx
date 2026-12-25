@@ -1,24 +1,28 @@
 import {
   Bot,
+  Globe,
   Layers,
+  Megaphone,
   Palette,
-  Rocket,
+  Printer,
   Search,
-  ShieldCheck,
-  ShoppingBag,
+  Smartphone,
   TrendingUp,
+  Video,
 } from "lucide-react";
 import type { ServiceItem } from "@/data/services";
 
-const iconRegistry: Record<ServiceItem["iconName"], typeof Rocket> = {
-  Rocket,
+const iconRegistry: Record<ServiceItem["iconName"], typeof Globe> = {
+  Globe,
+  Smartphone,
   Layers,
-  TrendingUp,
-  Search,
-  Palette,
   Bot,
-  ShoppingBag,
-  ShieldCheck,
+  Palette,
+  TrendingUp,
+  Video,
+  Megaphone,
+  Search,
+  Printer,
 };
 
 export function ServiceIcon({
@@ -28,6 +32,6 @@ export function ServiceIcon({
   name: ServiceItem["iconName"];
   className?: string;
 }) {
-  const IconComponent = iconRegistry[name] ?? Rocket;
+  const IconComponent = iconRegistry[name] ?? Globe;
   return <IconComponent className={className} />;
 }

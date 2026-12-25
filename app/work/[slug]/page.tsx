@@ -156,7 +156,7 @@ export default async function WorkDetailPage({
             </div>
 
             <Link
-              href="/contact"
+              href="/connect"
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-hover)]"
             >
               Start a Similar Project

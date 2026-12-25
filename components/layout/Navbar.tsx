@@ -9,27 +9,59 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 interface HeaderTab {
   label: string;
   href: string;
-  match: (pathname: string, category: string | null) => boolean;
+  match: (pathname: string, track: string | null, focus: string | null) => boolean;
 }
 
 const headerTabs: HeaderTab[] = [
   {
     label: "Product Dev",
-    href: "/services?category=Product+Development",
-    match: (pathname, category) =>
-      pathname === "/services" && category === "Product Development",
+    href: "/services?track=product",
+    match: (pathname, track, focus) =>
+      pathname === "/services" && (track === "product" || !track) && !focus,
   },
   {
-    label: "Ads & Marketing",
-    href: "/services?category=Advertising",
-    match: (pathname, category) =>
-      pathname === "/services" &&
-      (category === "Advertising" || category === "Marketing & SEO"),
+    label: "SaaS & AI",
+    href: "/services?track=product&focus=saas",
+    match: (pathname, track, focus) =>
+      pathname === "/services" && (track === "product" || !track) && focus === "saas",
+  },
+  {
+    label: "Brand & UI",
+    href: "/services?track=product&focus=design",
+    match: (pathname, track, focus) =>
+      pathname === "/services" && (track === "product" || !track) && focus === "design",
+  },
+  {
+    label: "Paid Ads",
+    href: "/services?track=marketing",
+    match: (pathname, track, focus) =>
+      pathname === "/services" && track === "marketing" && !focus,
+  },
+  {
+    label: "SEO & Social",
+    href: "/services?track=marketing&focus=seo",
+    match: (pathname, track, focus) =>
+      pathname === "/services" && track === "marketing" && focus === "seo",
   },
   {
     label: "Work",
     href: "/work",
     match: (pathname) => pathname === "/work" || pathname.startsWith("/work/"),
+  },
+  {
+    label: "Process",
+    href: "/#process",
+    match: () => false,
+  },
+  {
+    label: "Reviews",
+    href: "/#reviews",
+    match: () => false,
+  },
+  {
+    label: "FAQ",
+    href: "/#faq",
+    match: () => false,
   },
   {
     label: "About",
@@ -41,21 +73,22 @@ const headerTabs: HeaderTab[] = [
 function DesktopNavTabs() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const category = searchParams.get("category");
+  const track = searchParams.get("track");
+  const focus = searchParams.get("focus");
 
   return (
     <nav
       aria-label="Primary Navigation"
-      className="hidden items-center gap-0.5 rounded-lg border border-[#17357d]/10 bg-bg/90 p-1 shadow-[inset_0_1px_2px_rgba(11,22,44,0.03)] md:flex lg:gap-1"
+      className="hidden items-center gap-0 rounded-lg border border-[#17357d]/10 bg-bg/90 p-1 shadow-[inset_0_1px_2px_rgba(11,22,44,0.03)] lg:flex xl:gap-0.5"
     >
       {headerTabs.map((tab) => {
-        const active = tab.match(pathname, category);
+        const active = tab.match(pathname, track, focus);
         return (
           <Link
             key={tab.label}
             href={tab.href}
             aria-current={active ? "page" : undefined}
-            className={`relative inline-flex items-center justify-center whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] transition-all duration-200 lg:px-4 lg:text-sm ${
+            className={`relative inline-flex items-center justify-center whitespace-nowrap rounded-md px-1.5 py-1.5 text-[11px] transition-all duration-200 xl:px-2.5 xl:text-[13px] 2xl:px-3.5 2xl:text-sm ${
               active
                 ? "bg-surface font-semibold text-accent shadow-[0_1px_3px_rgba(11,22,44,0.08)] ring-1 ring-[#17357d]/10"
                 : "font-medium text-text-secondary hover:bg-surface/70 hover:text-text-primary"
@@ -65,7 +98,7 @@ function DesktopNavTabs() {
             {active && (
               <span
                 aria-hidden="true"
-                className="absolute inset-x-3 -bottom-px h-[2px] bg-gradient-to-r from-[#17357d] via-[#0e74d1] to-[#1de1f7]"
+                className="absolute inset-x-2 -bottom-px h-[2px] bg-gradient-to-r from-[#17357d] via-[#0e74d1] to-[#1de1f7]"
               />
             )}
           </Link>
@@ -79,13 +112,13 @@ function DesktopNavFallback() {
   return (
     <nav
       aria-label="Primary Navigation"
-      className="hidden items-center gap-0.5 rounded-lg border border-[#17357d]/10 bg-bg/90 p-1 shadow-[inset_0_1px_2px_rgba(11,22,44,0.03)] md:flex lg:gap-1"
+      className="hidden items-center gap-0 rounded-lg border border-[#17357d]/10 bg-bg/90 p-1 shadow-[inset_0_1px_2px_rgba(11,22,44,0.03)] lg:flex xl:gap-0.5"
     >
       {headerTabs.map((tab) => (
         <Link
           key={tab.label}
           href={tab.href}
-          className="relative inline-flex items-center justify-center whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] font-medium text-text-secondary lg:px-4 lg:text-sm"
+          className="relative inline-flex items-center justify-center whitespace-nowrap rounded-md px-1.5 py-1.5 text-[11px] font-medium text-text-secondary xl:px-2.5 xl:text-[13px] 2xl:px-3.5 2xl:text-sm"
         >
           <span>{tab.label}</span>
         </Link>
@@ -97,12 +130,13 @@ function DesktopNavFallback() {
 function MobileNavTabs({ onClose }: { onClose: () => void }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const category = searchParams.get("category");
+  const track = searchParams.get("track");
+  const focus = searchParams.get("focus");
 
   return (
     <>
       {headerTabs.map((tab) => {
-        const active = tab.match(pathname, category);
+        const active = tab.match(pathname, track, focus);
         return (
           <Link
             key={tab.label}
@@ -132,8 +166,8 @@ function MobileNavTabs({ onClose }: { onClose: () => void }) {
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isContactActive =
-    pathname === "/contact" || pathname.startsWith("/contact/");
+  const isConnectActive =
+    pathname === "/connect" || pathname.startsWith("/connect/");
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-[var(--surface-glass)] backdrop-blur-md">
@@ -146,10 +180,10 @@ export function Navbar() {
 
         <div className="flex items-center gap-2.5">
           <Link
-            href="/contact"
-            aria-current={isContactActive ? "page" : undefined}
+            href="/connect"
+            aria-current={isConnectActive ? "page" : undefined}
             className={`hidden h-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#17357d] via-[#14499b] to-[#0e7490] px-4 text-xs font-bold tracking-[0.06em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-3px_rgba(14,116,144,0.45)] sm:inline-flex lg:h-10 lg:px-5 lg:text-sm ${
-              isContactActive
+              isConnectActive
                 ? "shadow-[0_6px_20px_-2px_rgba(14,116,144,0.45)] ring-2 ring-[#1de1f7]/60"
                 : "shadow-[0_4px_14px_-2px_rgba(20,73,155,0.35)] ring-1 ring-inset ring-white/15"
             }`}
@@ -162,7 +196,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-text-primary md:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-text-primary lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -170,19 +204,22 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-border bg-surface px-4 pb-6 pt-3 md:hidden">
-          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
+        <div className="border-t border-border bg-surface px-4 pb-6 pt-3 lg:hidden">
+          <nav
+            aria-label="Mobile Navigation"
+            className="grid grid-cols-2 gap-1.5 sm:grid-cols-3"
+          >
             <Suspense fallback={null}>
               <MobileNavTabs onClose={() => setMobileOpen(false)} />
             </Suspense>
-            <Link
-              href="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex h-10 items-center justify-center rounded-lg bg-gradient-to-r from-[#17357d] via-[#14499b] to-[#0e7490] px-4 text-sm font-bold tracking-[0.06em] text-white shadow-[0_4px_14px_-2px_rgba(20,73,155,0.35)] ring-1 ring-inset ring-white/15"
-            >
-              CONNECT
-            </Link>
           </nav>
+          <Link
+            href="/connect"
+            onClick={() => setMobileOpen(false)}
+            className="mt-3 inline-flex h-10 w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#17357d] via-[#14499b] to-[#0e7490] px-4 text-sm font-bold tracking-[0.06em] text-white shadow-[0_4px_14px_-2px_rgba(20,73,155,0.35)] ring-1 ring-inset ring-white/15"
+          >
+            CONNECT
+          </Link>
         </div>
       )}
     </header>
